@@ -1,7 +1,11 @@
 import axios from "axios";
 
+const backendUrl = (
+  import.meta.env.VITE_BACKEND_URL || "http://localhost:3000"
+).replace(/\/+$/, "");
+
 const axiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_BACKEND_URL || "http://localhost:3000",
+  baseURL: backendUrl,
   headers: {
     "Content-Type": "application/json",
   },
